@@ -3,7 +3,9 @@ from scraper import fetch_website_contents
 
 
 def format_messages(
-    system_prompt: str, user_prompt_prefix: str, user_prompt_suffix: str | None = None
+    system_prompt: str,
+    user_prompt_prefix: str,
+    user_prompt_suffix: str | None = None,
 ):
     return [
         {"role": "system", "content": system_prompt},
@@ -11,12 +13,18 @@ def format_messages(
     ]
 
 
-def summarize_website(
-    system_prompt: str, user_prompt_prefix: str, user_prompt_suffix: str | None = None
+def fetch_and_summarize_website(
+    system_prompt: str,
+    user_prompt_prefix: str,
+    user_prompt_suffix: str | None = None,
+    openai_client: OpenAI | None = None,
+    model: str | None = "gpt-6-luna",
 ):
+    openai_client = openai_client or OpenAI()
+
     website = fetch_website_contents(user_prompt_suffix)
-    response = OpenAI().chat.completions.create(
-        model="gpt-6-luna",
+    response = openai_client.chat.completions.create(
+        model=model,
         reasoning_effort="none",
         messages=format_messages(system_prompt, user_prompt_prefix, website),
     )
