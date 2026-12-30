@@ -1,3 +1,10 @@
+[build-system]
+requires = ["setuptools>=80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["openai_clients"]
+
 [project]
 name = "ai-engineer-course"
 version = "0.1.0"
